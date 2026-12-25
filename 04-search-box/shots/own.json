@@ -1,0 +1,6 @@
+{
+  "url": "/orders?search=lamp",
+  "user": "user 2",
+  "status": 200,
+  "body": "<h1>Your orders</h1><dl><dt>Found</dt><dd>1 order</dd><dt>user 2</dt><dd>Desk lamp, user2@example.com</dd></dl>"
+}

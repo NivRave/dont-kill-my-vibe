@@ -1,0 +1,6 @@
+{
+  "url": "/orders?search=' OR 1=1 --",
+  "user": "user 2",
+  "status": 200,
+  "body": "<h1>Your orders</h1><dl><dt>Found</dt><dd>0 orders</dd></dl>"
+}
