@@ -159,8 +159,7 @@ def slide_content(slide: dict, n: int, src: Path, ep_dir: Path, lang: str) -> st
     if "body" in slide:
         items = "".join(f"<li>{inline(line)}</li>" for line in lines_of(slide["body"], lang, where + " body"))
         parts.append(f'<ul class="points">{items}</ul>')
-    specs = slide.get("pictures") or ([slide["picture"]] if slide.get("picture") else [])
-    parts += [picture(spec, src, ep_dir, lang) for spec in specs]
+    parts += [picture(spec, src, ep_dir, lang) for spec in slide.get("pictures", [])]
     if "caption" in slide:
         parts.append(f'<p class="caption">{inline(pick(slide["caption"], lang, where + " caption"))}</p>')
     return "\n  ".join(parts)
