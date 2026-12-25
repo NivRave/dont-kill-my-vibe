@@ -33,8 +33,8 @@ def direction(lang: str) -> str:
 
 
 def pick(value, lang: str, where: str) -> str:
-    """The text for one language. A plain string is the same in both decks."""
-    if isinstance(value, str):
+    """The text for one language. A plain string or list is the same in both decks."""
+    if isinstance(value, (str, list)):
         return value
     if not isinstance(value, dict) or not value.get(lang):
         raise SystemExit(f"{where}: no text for the language {lang!r}")

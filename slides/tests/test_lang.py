@@ -15,6 +15,10 @@ def test_pick_gives_a_plain_string_to_both_decks():
     assert pick("Vibe killer #1", "he", "cover tag") == "Vibe killer #1"
 
 
+def test_pick_gives_a_plain_list_to_both_decks():
+    assert pick(["a", "b"], "he", "slide 2 body") == ["a", "b"]
+
+
 def test_pick_names_the_missing_language():
     with pytest.raises(SystemExit, match="slide 3 title.*he"):
         pick({"en": "The kill"}, "he", "slide 3 title")

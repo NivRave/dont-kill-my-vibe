@@ -1,0 +1,29 @@
+{
+  "format": 3,
+  "part": "01",
+  "title": {"en": "A fixture title", "he": "כותרת לבדיקה"},
+  "source_folder": "slides/tests/fixture-part",
+  "document_title": {"en": "Fixture deck", "he": "מצגת בדיקה"},
+  "cover": {"hook": {"en": "100 asked. 100 got it.", "he": "100 ביקשו. 100 קיבלו."}},
+  "next": {"en": "Next: another fixture", "he": "בפעם הבאה: עוד בדיקה"},
+  "settings_numbers": [],
+  "slides": [
+    {
+      "kind": "plain", "mood": "kill",
+      "heading": {"en": "The kill", "he": "מה הורג את הוייב"},
+      "lead": {"en": "User 2 asks for invoice 1.", "he": "משתמש 2 מבקש את חשבונית 1."},
+      "body": {"en": ["`GET /invoices/1` returned it."], "he": ["`GET /invoices/1` החזיר אותה."]},
+      "pictures": [{"type": "browser", "file": "shots/kill.json", "highlight": "user 1"}]
+    },
+    {
+      "kind": "plain", "mood": "kill",
+      "heading": {"en": "The receipt", "he": "הקבלה"},
+      "pictures": [{"type": "terminal", "from": "BEFORE:", "until": "AFTER:", "highlight": "worked: 100"}]
+    },
+    {
+      "kind": "save",
+      "heading": {"en": "The save", "he": "ההצלה"},
+      "lead": {"en": "Paste this into your AI tool.", "he": "להדביק את זה לכלי ה-{AI} שלך."}
+    }
+  ]
+}

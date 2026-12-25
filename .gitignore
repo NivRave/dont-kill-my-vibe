@@ -10,3 +10,4 @@ slides/out/
 /plans/
 /posts/
 /_handoff/
+slides/tests/fixture-part/*.pdf

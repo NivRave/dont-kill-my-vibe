@@ -2,7 +2,7 @@ Don't Kill My Vibe #1: anyone can read anyone's invoices
 100 users. User n owns invoice n.
 
 BEFORE: the app as it was built
-----------------------------------------------------------------
+--------------------------------------------
 Every user opens their own invoice
   should work: 100    worked: 100
 Every user opens the next user's invoice
@@ -10,7 +10,7 @@ Every user opens the next user's invoice
 User 2 opens /invoices/1: status 200
 
 AFTER: one ownership check added
-----------------------------------------------------------------
+--------------------------------------------
 Every user opens their own invoice
   should work: 100    worked: 100
 Every user opens the next user's invoice

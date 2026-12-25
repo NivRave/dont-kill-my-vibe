@@ -1,0 +1,19 @@
+{
+  "name": "Don't Kill My Vibe",
+  "wordmark": ["Don't Kill", "My Vibe"],
+  "tagline": {
+    "en": "What breaks in AI-built apps, and what to ask for",
+    "he": "מה נשבר באפליקציות שנבנו עם {AI}, ומה לבקש במקום"
+  },
+  "tag": "Vibe killer #",
+  "author": "Niv Rave",
+  "repo": "github.com/NivRave/dont-kill-my-vibe",
+  "linkedin": "https://www.linkedin.com/in/niv-rave/",
+  "closing": {
+    "heading": {"en": "Run it yourself", "he": "תריצו את זה בעצמכם"},
+    "body": {
+      "en": "The app, the fix and the tests are on GitHub. One command runs both versions.",
+      "he": "האפליקציה, התיקון והבדיקות נמצאים ב-{GitHub}. פקודה אחת מריצה את שתי הגרסאות."
+    }
+  }
+}

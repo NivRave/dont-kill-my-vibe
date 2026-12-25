@@ -16,7 +16,7 @@ import before
 
 USERS = before.USERS
 SHOTS = ("kill.json", "save.json")
-RULE = "-" * 64
+RULE = "-" * 44
 
 
 def sign_in(client: TestClient, user: int) -> dict:

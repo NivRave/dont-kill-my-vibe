@@ -1,0 +1,11 @@
+Fixture run
+
+BEFORE: as built
+----
+  should work:   0    worked: 100
+
+AFTER: fixed
+----
+  should work:   0    worked:   0
+
+User 2 opens /invoices/1: status 200
