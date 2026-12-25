@@ -1,0 +1,19 @@
+Don't Kill My Vibe #4: one search box, every customer
+100 customers, 1 order each. User 2 searches.
+
+BEFORE: the app as it was built
+--------------------------------------------
+Search: lamp
+  should find: 1    found:   1
+Search: ' OR 1=1 --
+  should find: 0    found: 100
+Other customers' emails in the result: 99
+
+AFTER: the typed text is handed over separately
+--------------------------------------------
+Search: lamp
+  should find: 1    found:   1
+Search: ' OR 1=1 --
+  should find: 0    found:   0
+Other customers' emails in the result: 0
+
