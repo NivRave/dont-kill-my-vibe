@@ -19,6 +19,7 @@ python main.py
 | Part | Vibe killer | Slides | LinkedIn post |
 | :-- | :-- | :-- | :-- |
 | [01](01-invoices/) | Anyone can read anyone's invoices | [English](01-invoices/slides-en.pdf), [Hebrew](01-invoices/slides-he.pdf) | |
+| [02](02-last-seat/) | One seat left, ten people bought it | [English](02-last-seat/slides-en.pdf), [Hebrew](02-last-seat/slides-he.pdf) | |
 
 ## How the repo is organised
 

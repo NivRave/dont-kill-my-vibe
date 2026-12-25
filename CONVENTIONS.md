@@ -28,7 +28,8 @@
 
 - `before.py` and `after.py` are the same file except for the fix. A test
   compares them and fails if anything else differs.
-- The fix adds lines. It does not rewrite the ones that were there.
+- The fix is as small as it can be. Where it has to change a line and not only
+  add one, the README says which lines and why.
 - The function a slide shows is one whole function of about 15 lines.
 - The apps are written by hand to show a pattern. No file, slide or post says
   that an AI tool wrote them, and no tool is named.
