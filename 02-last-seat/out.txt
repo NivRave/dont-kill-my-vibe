@@ -1,0 +1,19 @@
+Don't Kill My Vibe #2: one seat left, ten people bought it
+1 event, 1 seat left, 10 buyers.
+
+BEFORE: the app as it was built
+--------------------------------------------
+10 buyers, one at a time
+  should get a ticket:  1    got a ticket:  1
+10 buyers, at the same moment
+  should get a ticket:  1    got a ticket: 10
+Seats left after the rush: -9
+
+AFTER: looking and taking in one step
+--------------------------------------------
+10 buyers, one at a time
+  should get a ticket:  1    got a ticket:  1
+10 buyers, at the same moment
+  should get a ticket:  1    got a ticket:  1
+Seats left after the rush: 0
+

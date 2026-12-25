@@ -1,0 +1,6 @@
+{
+  "url": "/events/1",
+  "user": "user 1",
+  "status": 200,
+  "body": "<h1>Friday show</h1><dl><dt>Seats left</dt><dd>-9</dd><dt>Tickets sold</dt><dd>10</dd></dl>"
+}
