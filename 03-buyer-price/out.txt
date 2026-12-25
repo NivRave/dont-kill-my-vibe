@@ -1,0 +1,19 @@
+Don't Kill My Vibe #3: the buyer sets the price
+1 product at $40.00. 100 buyers, 1 order each.
+
+BEFORE: the app as it was built
+--------------------------------------------
+Every buyer sends the real price, 40.00
+  should take: $4000.00    took: $4000.00
+Every buyer sends their own price, 1.00
+  should take: $4000.00    took:  $100.00
+User 2 orders the headphones: charged $1.00
+
+AFTER: the price comes from the shop's list
+--------------------------------------------
+Every buyer sends the real price, 40.00
+  should take: $4000.00    took: $4000.00
+Every buyer sends their own price, 1.00
+  should take: $4000.00    took: $4000.00
+User 2 orders the headphones: charged $40.00
+

@@ -19,6 +19,7 @@ python main.py
 | Part | Vibe killer | Slides | LinkedIn post |
 | :-- | :-- | :-- | :-- |
 | [01](01-invoices/) | Anyone can read anyone's invoices | [English](01-invoices/slides-en.pdf), [Hebrew](01-invoices/slides-he.pdf) | |
+| [03](03-buyer-price/) | The buyer sets the price | [English](03-buyer-price/slides-en.pdf), [Hebrew](03-buyer-price/slides-he.pdf) | |
 
 ## How the repo is organised
 

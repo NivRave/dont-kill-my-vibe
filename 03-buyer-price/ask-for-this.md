@@ -1,0 +1,1 @@
+Never take a price, a total or a discount from the browser. Take only what the user chose (which product, how many) and look the price up on the server. Add a test that sends a wrong price and checks the order still costs the real one.

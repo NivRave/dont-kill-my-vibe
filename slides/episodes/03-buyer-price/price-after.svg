@@ -1,0 +1,16 @@
+<svg viewBox="0 0 1000 215" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z"/></marker></defs>
+  <rect class="d-box" x="14" y="24" width="130" height="110" rx="18"/>
+  <text class="d-label" x="79" y="91" data-he="אתם">You</text>
+  <path class="d-flow" d="M144 79H200" marker-end="url(#tip)"/>
+  <rect class="d-box" x="212" y="24" width="230" height="110" rx="18"/>
+  <text class="d-label" x="327" y="91" data-he="התחברתם?">Logged in?</text>
+  <text class="d-note" x="327" y="184" data-he="נבדק">checked</text>
+  <path class="d-flow" d="M442 79H498" marker-end="url(#tip)"/>
+  <rect class="d-box" x="510" y="24" width="230" height="110" rx="18"/>
+  <text class="d-label" x="625" y="91" data-he="מחיר אמיתי?">Real price?</text>
+  <text class="d-note" x="625" y="184" data-he="נבדק מול הרשימה">looked up</text>
+  <path class="d-flow" d="M740 79H796" marker-end="url(#tip)"/>
+  <rect class="d-box" x="808" y="24" width="178" height="110" rx="18"/>
+  <text class="d-label" x="897" y="91" data-he="הזמנה">Order</text>
+</svg>
