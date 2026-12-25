@@ -1,0 +1,118 @@
+{
+  "format": 3,
+  "part": "01",
+  "title": {
+    "en": "Anyone can read anyone's invoices",
+    "he": "כל אחד יכול לקרוא את החשבוניות של כולם"
+  },
+  "source_folder": "01-invoices",
+  "document_title": {
+    "en": "Anyone can read anyone's invoices: the check your app is missing",
+    "he": "כל אחד קורא את החשבוניות של כולם: הבדיקה שחסרה באפליקציה"
+  },
+  "cover": {
+    "hook": {
+      "en": "100 users opened someone else's invoice. All 100 got it.",
+      "he": "100 משתמשים פתחו חשבונית של מישהו אחר. כל ה-100 קיבלו אותה."
+    }
+  },
+  "next": {
+    "en": "Next: one seat left, several buyers.",
+    "he": "בפעם הבאה: מקום אחד נשאר, כמה קונים."
+  },
+  "settings_numbers": [],
+  "slides": [
+    {
+      "kind": "vibe",
+      "heading": {"en": "The vibe", "he": "הוייב"},
+      "lead": {"en": "You asked for an invoicing app.", "he": "ביקשתם אפליקציית חשבוניות."},
+      "ask": {
+        "en": "Build me an invoicing app. Users log in and see their invoices.",
+        "he": "תבנה לי אפליקציית חשבוניות. משתמשים מתחברים ורואים את החשבוניות שלהם."
+      },
+      "body": {
+        "en": ["It works. You log in and your invoice is there."],
+        "he": ["זה עובד. מתחברים, והחשבונית שלכם שם."]
+      },
+      "pictures": [{"type": "browser", "file": "shots/own.json"}]
+    },
+    {
+      "kind": "plain",
+      "mood": "vibe",
+      "heading": {"en": "What you didn't say", "he": "מה לא אמרתם"},
+      "lead": {"en": "Who is allowed to see which invoice.", "he": "מי רשאי לראות איזו חשבונית."},
+      "body": {
+        "en": [
+          "The app checks that you are logged in.",
+          "Nobody told it to check whose invoice it is.",
+          "It is a hotel that checks you in, then hands you a key card that opens every room."
+        ],
+        "he": [
+          "האפליקציה בודקת שהתחברתם.",
+          "אף אחד לא אמר לה לבדוק של מי החשבונית שאתם פותחים.",
+          "זה מלון שעושה לכם צ'ק-אין, ואז נותן כרטיס שפותח כל חדר."
+        ]
+      },
+      "pictures": [{"type": "diagram", "file": "gates-before.svg"}],
+      "caption": {"en": "It asks the first question, never the second.", "he": "את השאלה הראשונה היא שואלת. את השנייה אף פעם."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The kill", "he": "מה הורג את הוייב"},
+      "lead": {"en": "User 2 changes one number in the address.", "he": "משתמש 2 משנה מספר אחד בכתובת."},
+      "body": {
+        "en": ["`/invoices/2` is theirs. `/invoices/1` belongs to user 1."],
+        "he": ["`/invoices/2` שלו. `/invoices/1` של משתמש 1."]
+      },
+      "pictures": [{"type": "browser", "file": "shots/kill.json", "highlight": "user 1"}],
+      "caption": {"en": "The app hands it over.", "he": "האפליקציה פשוט נותנת לו אותה."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The receipt", "he": "הקבלה"},
+      "lead": {
+        "en": "We ran it with 100 users. Each one opened the next user's invoice.",
+        "he": "הרצנו את זה עם 100 משתמשים. כל אחד פתח את החשבונית של המשתמש הבא."
+      },
+      "body": {
+        "en": ["None of these should work. All 100 did."],
+        "he": ["אף בקשה כזאת לא אמורה לעבוד. כל ה-100 עבדו."]
+      },
+      "pictures": [{"type": "terminal", "from": "BEFORE:", "until": "AFTER:", "highlight": "should work:   0    worked: 100"}],
+      "caption": {"en": "Status 200 is the app saying yes.", "he": "סטטוס 200 זה האפליקציה אומרת כן."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The missing lines", "he": "השורות שחסרות"},
+      "lead": {"en": "Two lines nobody wrote.", "he": "שתי שורות שאף אחד לא כתב."},
+      "body": {
+        "en": ["They ask one question: is this invoice yours?", "Engineers call it an ownership check."],
+        "he": ["הן שואלות שאלה אחת: החשבונית הזאת שלך?", "מהנדסים קוראים לזה {ownership check}."]
+      },
+      "pictures": [{"type": "code", "file": "after.py", "func": "get_invoice", "mark": [["invoice[\"owner_id\"] != user_id", 2]]}]
+    },
+    {
+      "kind": "save",
+      "heading": {"en": "The save", "he": "ההצלה"},
+      "lead": {"en": "Say this to your AI tool:", "he": "תגידו את זה לכלי ה-{AI} שלכם:"},
+      "pictures": [{"type": "diagram", "file": "gates-after.svg"}]
+    },
+    {
+      "kind": "plain",
+      "mood": "save",
+      "heading": {"en": "After the fix", "he": "אחרי התיקון"},
+      "lead": {"en": "The same 100 users, the same requests.", "he": "אותם 100 משתמשים, אותן בקשות."},
+      "body": {
+        "en": ["All 100 still open their own invoice. Nobody opens anyone else's."],
+        "he": ["כל ה-100 עדיין פותחים את החשבונית שלהם. אף אחד לא פותח חשבונית של מישהו אחר."]
+      },
+      "pictures": [
+        {"type": "terminal", "from": "AFTER:", "until": null, "highlight": "should work:   0    worked:   0"},
+        {"type": "browser", "file": "shots/save.json"}
+      ]
+    }
+  ]
+}

@@ -117,7 +117,7 @@ The four kinds of picture:
 
 | `type` | Fields | Shows |
 | :--- | :--- | :--- |
-| `code` | `file`, `func`, optional `mark` | One whole function from a Python file in the part folder, with its decorators. `mark` is a list of strings; a line containing one is shown as added |
+| `code` | `file`, `func`, optional `mark` | One whole function from a Python file in the part folder, with its decorators. `mark` is a list: a string marks every line containing it as added, and `["text", 2]` marks the first line containing the text and the line after it |
 | `terminal` | `from`, `until`, optional `highlight`, optional `file` | Lines of `out.txt`, from the first line containing `from` up to the first later line containing `until` (`null` for the end of the file). The line containing `highlight` is marked |
 | `browser` | `file`, optional `highlight` | A page from `shots/`, in a browser window with its address and who is signed in. `highlight` points at one value on the page |
 | `diagram` | `file` | An `.svg` file in the episode folder. A `<text>` element with a `data-he` attribute shows that text in the Hebrew deck |

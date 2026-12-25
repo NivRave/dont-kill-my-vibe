@@ -1,0 +1,6 @@
+{
+  "url": "/invoices/2",
+  "user": "user 2",
+  "status": 200,
+  "body": "<h1>Invoice #2</h1><dl><dt>Billed to</dt><dd>user 2</dd><dt>Amount</dt><dd>$1,500.00</dd></dl>"
+}

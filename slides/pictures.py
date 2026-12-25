@@ -30,8 +30,9 @@ def python_function(path: Path, name: str) -> str:
 
 
 def highlight_python(code: str, mark=None) -> str:
-    """Coloured markup, one output line per line of code. A line containing one
-    of the strings in `mark` is wrapped as "added"."""
+    """Coloured markup, one output line per line of code. `mark` lists what to show
+    as added: a string marks every line containing it, and [string, n] marks the
+    first line containing it and the n - 1 lines after."""
     out = []
     for token, value in lex(code, PythonLexer()):
         cls = ("c" if token in Comment else "k" if token in Keyword else "s" if token in String
@@ -42,9 +43,12 @@ def highlight_python(code: str, mark=None) -> str:
     lines = "".join(out).rstrip("\n").split("\n")
     source = code.split("\n")
     for wanted in mark or []:
-        hits = [i for i, line in enumerate(source) if wanted in line]
+        text, count = (wanted, None) if isinstance(wanted, str) else wanted
+        hits = [i for i, line in enumerate(source) if text in line]
         if not hits:
-            raise SystemExit(f"code picture: no line contains the mark {wanted!r}")
+            raise SystemExit(f"code picture: no line contains the mark {text!r}")
+        if count:                       # the first line with the text, and the lines after it
+            hits = range(hits[0], min(hits[0] + count, len(lines)))
         for i in hits:
             lines[i] = f'<span class="added">{lines[i]}</span>'
     return "\n".join(lines)

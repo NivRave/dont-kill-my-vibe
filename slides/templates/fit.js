@@ -1,9 +1,11 @@
 // Runs in every slide once its fonts are in. Sizes code and terminal text so the
 // longest line fills its window, shrinks pictures that are too tall for the
-// slide, and reports what could not be made to fit.
+// slide, grows a browser window into spare room, and reports what could not be
+// made to fit.
 // Wrapped in a function so nothing leaks between slides.
 (function () {
   const MAX_GROW = 1.45;      // code and terminal text grows up to this much to fill its window
+  const MAX_PAGE_GROW = 1.7;  // the page inside a browser window grows up to this much into spare room
   const MIN_TEXT = 21;        // px; below this, window text cannot be read on a phone
   const MIN_SCALE = 0.72;     // pictures never shrink below this to make room
   const WARN_SCALE = 0.86;
@@ -18,8 +20,9 @@
 
     const windows = [...document.querySelectorAll('.window')].map(function (win) {
       const pre = win.querySelector('pre');
-      if (!pre) return { win: win };
       const size = parseFloat(getComputedStyle(win).fontSize);
+      if (win.classList.contains('browser')) return { win: win, browser: true, size: size };
+      if (!pre) return { win: win };
       pre.style.width = 'max-content';
       const natural = pre.offsetWidth;
       pre.style.width = '';
@@ -28,10 +31,20 @@
     let scale = 1;
     while (true) {
       windows.forEach(function (w) {
-        if (w.pre) w.win.style.fontSize = (w.size * scale) + 'px'; else w.win.style.zoom = scale;
+        if (w.size) w.win.style.fontSize = (w.size * scale) + 'px'; else w.win.style.zoom = scale;
       });
       if (bottom() <= floor || !windows.length || scale <= MIN_SCALE) break;
       scale -= 0.02;
+    }
+    // Room to spare: the page inside a browser window grows to use it, so a slide is
+    // not left half empty. The address bar keeps its size.
+    const pages = scale === 1 ? [...document.querySelectorAll('.window.browser .page')] : [];
+    let grow = 1;
+    const setGrow = function () { pages.forEach(function (page) { page.style.fontSize = grow + 'em'; }); };
+    while (pages.length && grow < MAX_PAGE_GROW && bottom() < floor - 70) {
+      grow += 0.03;
+      setGrow();
+      if (bottom() > floor) { grow -= 0.03; setGrow(); break; }
     }
     if (scale < WARN_SCALE) problems.push('the pictures had to shrink to ' + Math.round(scale * 100) + '% to fit; shorten one or split the slide');
     windows.forEach(function (w) {

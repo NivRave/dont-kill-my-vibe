@@ -68,3 +68,9 @@ def test_localize_svg_swaps_only_marked_text():
     svg = '<svg><text data-he="לקוח">Client</text><text>GET</text></svg>'
     assert localize_svg(svg, "he") == '<svg><text data-he="לקוח">לקוח</text><text>GET</text></svg>'
     assert localize_svg(svg, "en") == svg
+
+
+def test_highlight_python_can_mark_a_run_of_lines_from_one_anchor():
+    code = "if a:\n    return 1\nif b:\n    return 1\nreturn 2"
+    lines = highlight_python(code, mark=[["if b:", 2]]).split("\n")
+    assert [line.startswith('<span class="added">') for line in lines] == [False, False, True, True, False]

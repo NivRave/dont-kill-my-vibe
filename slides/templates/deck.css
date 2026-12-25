@@ -47,7 +47,7 @@ bdi.code {
 }
 .title { margin-top: 30px; padding: 34px 40px 38px; font-size: 88px; line-height: 1.04; font-weight: 800; letter-spacing: -.02em; }
 [dir="rtl"] .title { letter-spacing: 0; }
-.hook { margin-top: 54px; font-size: 56px; line-height: 1.32; font-weight: 700; }
+.hook { margin-top: 54px; font-size: 56px; line-height: 1.32; font-weight: 700; text-wrap: balance; }
 .closing .wordmark { font-size: 150px; }
 .closing h1 { margin-top: 70px; font-size: 96px; line-height: 1.04; font-weight: 900; }
 .closing p { margin-top: 30px; font-size: 46px; line-height: 1.3; font-weight: 500; }
@@ -56,21 +56,21 @@ bdi.code {
   font-size: 54px; font-weight: 800; color: #fff; background: #000; text-decoration: none;
   border-radius: 999px; padding: 20px 46px 24px; direction: ltr;
 }
-.closing .next { margin-top: 64px; padding: 30px 36px 34px; font-size: 44px; font-weight: 700; }
+.closing .next { text-wrap: balance; margin-top: 64px; padding: 30px 36px 34px; font-size: 44px; font-weight: 700; }
 
 /* Content slide */
-.step { font-size: 112px; line-height: 1; font-weight: 900; letter-spacing: -.03em; }
+.step { text-wrap: balance; font-size: 112px; line-height: 1; font-weight: 900; letter-spacing: -.03em; }
 [dir="rtl"] .step { letter-spacing: 0; }
 .content .vibeline { margin-top: 26px; height: 46px; }
-.lead { margin-top: 36px; font-size: 50px; line-height: 1.26; font-weight: 600; }
+.lead { margin-top: 36px; font-size: 50px; line-height: 1.26; font-weight: 600; text-wrap: balance; }
 .points { margin-top: 28px; list-style: none; }
-.points li { font-size: 40px; line-height: 1.3; font-weight: 500; padding: 15px 0; border-top: 4px solid #000; }
+.points li { text-wrap: pretty; font-size: 40px; line-height: 1.3; font-weight: 500; padding: 15px 0; border-top: 4px solid #000; }
 .caption {
   display: inline-block; margin-top: 34px; font-size: 40px; line-height: 1.2; font-weight: 700;
   background: #000; color: #fff; padding: 10px 24px 13px; border-radius: 12px;
 }
 /* What the builder typed, and the sentence that fixes it: both look like something you type. */
-.ask, .sentence { margin-top: 40px; padding: 38px 42px 42px; font-size: 50px; line-height: 1.3; font-weight: 600; }
+.ask, .sentence { text-wrap: pretty; margin-top: 40px; padding: 38px 42px 42px; font-size: 50px; line-height: 1.3; font-weight: 600; }
 .sentence { font-size: 54px; font-weight: 700; }
 
 /* Pictures. A window is always left to right, whatever the deck. */
@@ -86,28 +86,31 @@ bdi.code {
 .window.code pre { overflow: hidden; }
 .window.code .k { color: #B4005A; } .window.code .s { color: #0A6B3D; }
 .window.code .c { color: #6B6B6B; } .window.code .m { color: #1D4ED8; }
-.added { display: inline-block; min-width: 100%; background: var(--ground); }
+.added { display: inline-block; min-width: 100%; background: var(--ground); font-weight: 700; }
+.window.code .added span { color: #000; }
 .window.terminal { background: #000; color: #fff; border-radius: 24px; padding: 24px 30px 30px; font-size: 24px; line-height: 1.5; }
 .window.terminal .lights i { background: #fff; }
 .num { color: var(--vibe); }
 .hl { background: var(--ground); color: #000; outline: 5px solid var(--ground); }
 .hl .num { color: inherit; }
-.bar { display: flex; align-items: center; gap: 18px; padding: 18px 22px; border-bottom: var(--edge) solid #000; }
-.dots { display: flex; gap: 9px; }
-.dots i { width: 17px; height: 17px; border-radius: 50%; display: block; background: #000; }
-.addr { flex: 1; font-family: "DejaVu Sans Mono", monospace; font-size: 25px; padding: 10px 20px; border-radius: 999px; background: #F1F1F1; }
-.who { font-size: 25px; font-weight: 600; padding: 10px 20px; border-radius: 999px; white-space: nowrap; background: #000; color: #fff; }
-.page { position: relative; padding: 26px 40px 30px; }
-.page h1 { font-size: 50px; font-weight: 800; line-height: 1.1; }
-.page p { margin-top: 12px; font-size: 34px; }
-.page dl { margin-top: 18px; display: grid; grid-template-columns: 240px 1fr; row-gap: 8px; font-size: 34px; line-height: 1.35; }
+/* A browser window is sized in em, so fit.js can grow it to fill a slide by changing one font size. */
+.window.browser { font-size: 34px; }
+.bar { display: flex; align-items: center; gap: .53em; padding: .53em .65em; border-bottom: var(--edge) solid #000; }
+.dots { display: flex; gap: .26em; }
+.dots i { width: .5em; height: .5em; border-radius: 50%; display: block; background: #000; }
+.addr { flex: 1; font-family: "DejaVu Sans Mono", monospace; font-size: .74em; padding: .4em .8em; border-radius: 999px; background: #F1F1F1; }
+.who { font-size: .74em; font-weight: 600; padding: .4em .8em; border-radius: 999px; white-space: nowrap; background: #000; color: #fff; }
+.page { position: relative; padding: .76em 1.18em .88em; }
+.page h1 { font-size: 1.47em; font-weight: 800; line-height: 1.1; }
+.page p { margin-top: .35em; }
+.page dl { margin-top: .53em; display: grid; grid-template-columns: 7em 1fr; row-gap: .24em; line-height: 1.35; }
 .page dt { opacity: .62; }
 .page dd { font-weight: 600; }
-.hit { background: var(--ground); padding-inline: 10px; border-radius: 8px; }
+.hit { background: var(--ground); padding-inline: .3em; border-radius: 8px; }
 .status { display: none; }
 .page:not(.status-200) .status {
-  display: inline-block; position: absolute; right: 40px; top: 30px; font-family: "DejaVu Sans Mono", monospace;
-  font-size: 30px; font-weight: 700; background: #000; color: #fff; border-radius: 10px; padding: 4px 16px 6px;
+  display: inline-block; position: absolute; right: 1.18em; top: .82em; font-family: "DejaVu Sans Mono", monospace;
+  font-size: .88em; font-weight: 700; background: #000; color: #fff; border-radius: 10px; padding: .12em .5em .18em;
 }
 .window.diagram svg { display: block; width: 100%; height: auto; }
 
@@ -116,3 +119,14 @@ bdi.code {
   align-items: baseline; font-size: 26px; font-weight: 600;
 }
 .foot span { direction: ltr; unicode-bidi: isolate; }
+
+/* Diagrams. Every part draws the same things the same way. */
+.window.diagram { padding: 14px 20px; }
+.d-box { fill: #fff; stroke: #000; stroke-width: 5; }
+.d-missing { fill: none; stroke: #000; stroke-width: 5; stroke-dasharray: 14 12; }
+.d-flow { fill: none; stroke: #000; stroke-width: 5; }
+.d-label { font: 700 34px "Rubik", sans-serif; text-anchor: middle; }
+.d-note { font: 600 30px "Rubik", sans-serif; text-anchor: middle; }
+/* In the Hebrew deck a diagram is mirrored, so it reads from the right, and each label is turned back. */
+html[dir="rtl"] .window.diagram svg { transform: scaleX(-1); }
+html[dir="rtl"] .window.diagram text { direction: rtl; transform: scaleX(-1); transform-box: fill-box; transform-origin: center; }

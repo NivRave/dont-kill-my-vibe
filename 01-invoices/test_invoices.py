@@ -39,3 +39,11 @@ def test_out_txt_and_shots_match_a_fresh_run(tmp_path):
 
 def test_output_lines_fit_a_slide():
     assert all(len(line) <= 64 and line.isascii() for line in read_text("out.txt").splitlines())
+
+
+def test_the_shots_show_user_2_at_their_own_invoice_then_at_user_1s():
+    import json
+    own, kill, save = (json.loads(read_text(f"shots/{name}")) for name in ("own.json", "kill.json", "save.json"))
+    assert (own["url"], own["status"]) == ("/invoices/2", 200) and "user 2" in own["body"]
+    assert (kill["url"], kill["status"]) == ("/invoices/1", 200) and "user 1" in kill["body"]
+    assert (save["url"], save["status"]) == ("/invoices/1", 404) and "user 1" not in save["body"]
