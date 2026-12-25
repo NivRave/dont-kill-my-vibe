@@ -1,0 +1,128 @@
+{
+  "format": 3,
+  "part": "04",
+  "title": {
+    "en": "One search box, every customer",
+    "he": "תיבת חיפוש אחת, כל הלקוחות"
+  },
+  "source_folder": "04-search-box",
+  "document_title": {
+    "en": "One search box, every customer: typed text glued into a database question",
+    "he": "תיבת חיפוש אחת, כל הלקוחות: טקסט שהודבק לתוך שאלה למסד הנתונים"
+  },
+  "cover": {
+    "hook": {
+      "en": "One line typed into search. 100 customers' orders came back.",
+      "he": "שורה אחת בתיבת החיפוש. חזרו הזמנות של 100 לקוחות."
+    }
+  },
+  "next": {
+    "en": "Next: one page, 101 database queries.",
+    "he": "בפעם הבאה: דף אחד, 101 שאילתות למסד הנתונים."
+  },
+  "settings_numbers": [
+    101
+  ],
+  "slides": [
+    {
+      "kind": "vibe",
+      "heading": {"en": "The vibe", "he": "הוייב"},
+      "lead": {"en": "You asked for an order history with search.", "he": "ביקשתם היסטוריית הזמנות עם חיפוש."},
+      "ask": {
+        "en": "Build me an orders page. Users log in and search their own orders.",
+        "he": "תבנה לי דף הזמנות. משתמשים מתחברים ומחפשים בהזמנות שלהם."
+      },
+      "body": {
+        "en": ["It works. You search for lamp and get your lamp."],
+        "he": ["זה עובד. חיפשתם {lamp}, וקיבלתם בחזרה רק את ההזמנה שלכם: המנורה."]
+      },
+      "pictures": [{"type": "browser", "file": "shots/own.json"}]
+    },
+    {
+      "kind": "plain",
+      "mood": "vibe",
+      "heading": {"en": "What you didn't say", "he": "מה לא אמרתם"},
+      "lead": {"en": "What to do with the text people type.", "he": "מה עושים עם הטקסט שאנשים מקלידים."},
+      "body": {
+        "en": [
+          "The app writes a question for its database: this user's orders that match.",
+          "It pastes the typed text straight into that question.",
+          "It is a cloakroom that does whatever your ticket says. Yours says: my coat, and everyone else's."
+        ],
+        "he": [
+          "האפליקציה כותבת שאלה למסד הנתונים: ההזמנות של המשתמש הזה שמתאימות.",
+          "את הטקסט שהוקלד היא מדביקה ישר לתוך השאלה.",
+          "זו מלתחה שעושה מה שכתוב בפתק שלכם. בשלכם כתוב: המעיל שלי, וגם של כל השאר."
+        ]
+      },
+      "pictures": [{"type": "diagram", "file": "text-before.svg"}],
+      "caption": {"en": "Typed text can finish the app's question.", "he": "טקסט שהוקלד יכול לסיים את השאלה של האפליקציה."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The kill", "he": "מה הורג את הוייב"},
+      "lead": {"en": "User 2 searches for one odd line.", "he": "משתמש 2 מחפש שורה אחת מוזרה."},
+      "body": {
+        "en": ["`' OR 1=1 --` ends the app's question and adds: or everything."],
+        "he": ["`' OR 1=1 --` סוגר את השאלה של האפליקציה ומוסיף: או הכול."]
+      },
+      "pictures": [{"type": "browser", "file": "shots/kill.json", "highlight": "100 orders"}],
+      "caption": {"en": "Every customer's order and email.", "he": "ההזמנה והמייל של כל לקוח."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The receipt", "he": "הקבלה"},
+      "lead": {
+        "en": "We ran two searches as user 2, in an app with 100 customers.",
+        "he": "בתור משתמש 2 הרצנו שני חיפושים, באפליקציה עם 100 לקוחות."
+      },
+      "body": {
+        "en": ["The word lamp found 1 order. The odd line found all 100."],
+        "he": ["המילה {lamp} מצאה הזמנה 1. השורה המוזרה מצאה את כל ה-100."]
+      },
+      "pictures": [{"type": "terminal", "from": "BEFORE:", "until": "AFTER:", "highlight": "found: 100"}],
+      "caption": {"en": "No password was guessed. It was a search.", "he": "אף סיסמה לא נוחשה. זה היה חיפוש."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The lines that change", "he": "השורות שמשתנות"},
+      "lead": {"en": "The typed text stops being part of the question.", "he": "הטקסט שהוקלד מפסיק להיות חלק מהשאלה."},
+      "body": {
+        "en": ["The question gets a blank. The text is handed over next to it.", "Engineers call the bug SQL injection."],
+        "he": ["בשאלה נשאר מקום ריק. הטקסט נמסר לידה, בנפרד.", "מהנדסים קוראים לבאג הזה {SQL injection}."]
+      },
+      "pictures": [
+        {
+          "type": "code",
+          "file": "after.py",
+          "func": "search_orders",
+          "mark": ["owner_id = ?", "LIKE ?", "text = f", "db.execute"]
+        }
+      ],
+      "caption": {"en": "The odd line is now just text to look for.", "he": "השורה המוזרה היא עכשיו סתם טקסט לחיפוש."}
+    },
+    {
+      "kind": "save",
+      "heading": {"en": "The save", "he": "ההצלה"},
+      "lead": {"en": "Say this to your AI tool:", "he": "תגידו את זה לכלי ה-{AI} שלכם:"},
+      "pictures": [{"type": "diagram", "file": "text-after.svg"}]
+    },
+    {
+      "kind": "plain",
+      "mood": "save",
+      "heading": {"en": "After the fix", "he": "אחרי התיקון"},
+      "lead": {"en": "The same two searches.", "he": "אותם שני חיפושים."},
+      "body": {
+        "en": ["Lamp still finds 1 order. The odd line finds 0."],
+        "he": ["{lamp} עדיין מוצאת הזמנה 1. השורה המוזרה מוצאת 0."]
+      },
+      "pictures": [
+        {"type": "terminal", "from": "AFTER:", "until": null, "highlight": "found:   0"},
+        {"type": "browser", "file": "shots/save.json"}
+      ]
+    }
+  ]
+}

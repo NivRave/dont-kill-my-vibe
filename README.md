@@ -19,6 +19,7 @@ python main.py
 | Part | Vibe killer | Slides | LinkedIn post |
 | :-- | :-- | :-- | :-- |
 | [01](01-invoices/) | Anyone can read anyone's invoices | [English](01-invoices/slides-en.pdf), [Hebrew](01-invoices/slides-he.pdf) | |
+| [04](04-search-box/) | One search box, every customer | [English](04-search-box/slides-en.pdf), [Hebrew](04-search-box/slides-he.pdf) | |
 
 ## How the repo is organised
 

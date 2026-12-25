@@ -1,0 +1,1 @@
+Never build a database query by gluing in text the user typed. Pass what the user typed as a parameter, so the database treats it as text and never as part of the query. Add a test that searches for `' OR 1=1 --` and gets nothing back.
