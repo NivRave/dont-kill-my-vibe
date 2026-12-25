@@ -1,0 +1,115 @@
+{
+  "format": 3,
+  "part": "02",
+  "title": {
+    "en": "One seat left. Ten people bought it.",
+    "he": "נשאר מקום אחד. עשרה אנשים קנו אותו."
+  },
+  "source_folder": "02-last-seat",
+  "document_title": {
+    "en": "One seat left, ten buyers: the check that comes too early",
+    "he": "מקום אחד, עשרה קונים: הבדיקה שמגיעה מוקדם מדי"
+  },
+  "cover": {
+    "hook": {
+      "en": "10 people pressed Buy at once. The app sold 10 tickets.",
+      "he": "10 אנשים לחצו על קנייה בבת אחת. האפליקציה מכרה 10 כרטיסים."
+    }
+  },
+  "next": {
+    "en": "Next: the buyer sets the price.",
+    "he": "בפעם הבאה: הקונה קובע את המחיר."
+  },
+  "settings_numbers": [],
+  "slides": [
+    {
+      "kind": "vibe",
+      "heading": {"en": "The vibe", "he": "הוייב"},
+      "lead": {"en": "You asked for a ticket shop.", "he": "ביקשתם חנות כרטיסים."},
+      "ask": {
+        "en": "Build me a ticket shop. People log in and buy a seat until the seats run out.",
+        "he": "תבנה לי חנות כרטיסים. אנשים מתחברים וקונים מקום עד שהמקומות נגמרים."
+      },
+      "body": {
+        "en": ["It works. You buy the last seat, and the next person sees Sold out."],
+        "he": ["זה עובד. קניתם את המקום האחרון, והבא בתור רואה {Sold out}."]
+      },
+      "pictures": [{"type": "browser", "file": "shots/own.json"}]
+    },
+    {
+      "kind": "plain",
+      "mood": "vibe",
+      "heading": {"en": "What you didn't say", "he": "מה לא אמרתם"},
+      "lead": {"en": "What happens when ten people buy at the same moment.", "he": "מה קורה כשעשרה אנשים קונים באותו רגע."},
+      "body": {
+        "en": [
+          "The app looks: is a seat left? Then it charges the card. Then it takes the seat.",
+          "While one buyer is paying, the others are looking too.",
+          "One sandwich in the display, ten tills. Every cashier sees it and takes the money."
+        ],
+        "he": [
+          "האפליקציה מסתכלת: נשאר מקום? אחר כך מחייבת את הכרטיס. רק אז היא לוקחת את המקום.",
+          "בזמן שקונה אחד משלם, גם האחרים מסתכלים.",
+          "כריך אחד בוויטרינה, עשר קופות. כל קופאי רואה אותו ולוקח את הכסף."
+        ]
+      },
+      "pictures": [{"type": "diagram", "file": "seat-before.svg"}],
+      "caption": {"en": "It looks once, early. It never looks again.", "he": "היא מסתכלת פעם אחת, מוקדם. היא לא מסתכלת שוב."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The kill", "he": "מה הורג את הוייב"},
+      "lead": {"en": "10 people press Buy for the last seat, together.", "he": "10 אנשים לוחצים על קנייה למקום האחרון, ביחד."},
+      "body": {"en": ["All 10 were told: yes, a seat is left."], "he": ["לכל ה-10 נאמר: כן, נשאר מקום."]},
+      "pictures": [{"type": "browser", "file": "shots/kill.json", "highlight": "-9"}],
+      "caption": {"en": "10 tickets for 1 seat.", "he": "10 כרטיסים למקום 1."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The receipt", "he": "הקבלה"},
+      "lead": {
+        "en": "We ran it twice: 10 buyers one at a time, then 10 buyers at once.",
+        "he": "הרצנו את זה פעמיים: 10 קונים אחד אחרי השני, ואז 10 קונים בבת אחת."
+      },
+      "body": {
+        "en": ["One at a time, 1 buyer gets the seat. At once, all 10 do."],
+        "he": ["אחד אחרי השני, קונה 1 מקבל את המקום. בבת אחת, כל ה-10."]
+      },
+      "pictures": [{"type": "terminal", "from": "BEFORE:", "until": "AFTER:", "highlight": "got a ticket: 10"}],
+      "caption": {"en": "This is why it worked every time you tried it alone.", "he": "בגלל זה זה עבד בכל פעם שניסיתם לבד."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The lines that change", "he": "השורות שמשתנות"},
+      "lead": {"en": "Looking and taking become one step.", "he": "להסתכל ולקחת הופכים לצעד אחד."},
+      "body": {
+        "en": ["The database takes the seat only if one is left, and says if it did.", "Engineers call the bug a race condition."],
+        "he": ["מסד הנתונים לוקח את המקום רק אם נשאר אחד, ואומר אם הצליח.", "מהנדסים קוראים לבאג הזה {race condition}."]
+      },
+      "pictures": [{"type": "code", "file": "after.py", "func": "buy", "mark": [["if not take_seat(event_id)", 2]]}]
+    },
+    {
+      "kind": "save",
+      "heading": {"en": "The save", "he": "ההצלה"},
+      "lead": {"en": "Say this to your AI tool:", "he": "תגידו את זה לכלי ה-{AI} שלכם:"},
+      "pictures": [{"type": "diagram", "file": "seat-after.svg"}]
+    },
+    {
+      "kind": "plain",
+      "mood": "save",
+      "heading": {"en": "After the fix", "he": "אחרי התיקון"},
+      "lead": {"en": "The same 10 buyers, at once.", "he": "אותם 10 קונים, בבת אחת."},
+      "body": {
+        "en": ["1 ticket is sold. The other 9 see Sold out before their card is charged."],
+        "he": ["כרטיס 1 נמכר. 9 האחרים רואים {Sold out} לפני שהכרטיס שלהם חויב."]
+      },
+      "pictures": [
+        {"type": "terminal", "from": "AFTER:", "until": null, "highlight": "got a ticket:  1"},
+        {"type": "browser", "file": "shots/save.json"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+When something can run out (seats, stock, credits), check it and take it in one database step, so two requests cannot both take the last one. If none is left, say so before charging. Add a test where ten requests arrive at the same moment for the last one.
