@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  parts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install -r requirements.txt
+
+      - name: Test every part and compare its output with out.txt
+        run: |
+          status=0
+          for dir in [0-9][0-9]-*/; do
+            dir=${dir%/}
+            echo "::group::$dir"
+            if (cd "$dir" && python -m pytest -q && python main.py | diff - out.txt && git diff --exit-code -- shots); then
+              echo "$dir passed"
+            else
+              status=1
+              echo "::error::$dir failed"
+            fi
+            echo "::endgroup::"
+          done
+          exit $status
+
+  slides:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install -r requirements.txt -r slides/requirements.txt
+      - name: Test the slide build (no browser needed)
+        run: python -m pytest slides/tests -q

@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Slide previews (build output of slides/build.py)
+slides/out/
+
+# Working files that stay on the author's machine
+/plans/
+/posts/
+/_handoff/
