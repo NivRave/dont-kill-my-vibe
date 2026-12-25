@@ -1,0 +1,109 @@
+{
+  "format": 3,
+  "part": "03",
+  "title": {
+    "en": "The buyer sets the price",
+    "he": "הקונה קובע את המחיר"
+  },
+  "source_folder": "03-buyer-price",
+  "document_title": {
+    "en": "The buyer sets the price: why your app must not believe the browser",
+    "he": "הקונה קובע את המחיר: למה אסור לאפליקציה להאמין לדפדפן"
+  },
+  "cover": {
+    "hook": {"en": "100 buyers sent their own price. The app charged it.", "he": "100 קונים שלחו מחיר משלהם. האפליקציה חייבה לפיו."}
+  },
+  "next": {
+    "en": "Next: one search box hands over every customer.",
+    "he": "בפעם הבאה: תיבת חיפוש אחת מוסרת את כל הלקוחות."
+  },
+  "settings_numbers": [],
+  "slides": [
+    {
+      "kind": "vibe",
+      "heading": {"en": "The vibe", "he": "הוייב"},
+      "lead": {"en": "You asked for a small shop.", "he": "ביקשתם חנות קטנה."},
+      "ask": {
+        "en": "Build me a shop. People log in, pick a product and pay.",
+        "he": "תבנה לי חנות. אנשים מתחברים, בוחרים מוצר ומשלמים."
+      },
+      "body": {"en": ["It works. You order the headphones and pay $40.00."], "he": ["זה עובד. הזמנתם אוזניות ושילמתם {$40.00}."]},
+      "pictures": [{"type": "browser", "file": "shots/own.json"}]
+    },
+    {
+      "kind": "plain",
+      "mood": "vibe",
+      "heading": {"en": "What you didn't say", "he": "מה לא אמרתם"},
+      "lead": {"en": "Who decides what the price is.", "he": "מי מחליט מה המחיר."},
+      "body": {
+        "en": [
+          "The order page sends the product, the amount and the price.",
+          "The app charges whatever price arrives.",
+          "It is a shop where the customer writes the price tag at the till."
+        ],
+        "he": [
+          "דף ההזמנה שולח את המוצר, את הכמות ואת המחיר.",
+          "האפליקציה מחייבת לפי המחיר שהגיע.",
+          "זו חנות שבה הלקוח כותב את תווית המחיר בקופה."
+        ]
+      },
+      "pictures": [{"type": "diagram", "file": "price-before.svg"}],
+      "caption": {"en": "The price travels through the buyer's hands.", "he": "המחיר עובר דרך הידיים של הקונה."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The kill", "he": "מה הורג את הוייב"},
+      "lead": {"en": "User 2 changes the price in the page to 1.00.", "he": "משתמש 2 משנה את המחיר בדף ל-1.00."},
+      "body": {
+        "en": ["Right-click, Inspect, type a new number. No tools needed."],
+        "he": ["קליק ימני, {Inspect}, מקלידים מספר חדש. בלי שום כלים."]
+      },
+      "pictures": [{"type": "browser", "file": "shots/kill.json", "highlight": "$1.00"}],
+      "caption": {"en": "Headphones for $1.00.", "he": "אוזניות ב-{$1.00}."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The receipt", "he": "הקבלה"},
+      "lead": {
+        "en": "We ran it with 100 buyers. Each one sent 1.00 for a 40.00 item.",
+        "he": "הרצנו את זה עם 100 קונים. כל אחד שלח 1.00 על מוצר של 40.00."
+      },
+      "body": {
+        "en": ["The shop should have taken 4000.00. It took 100.00."],
+        "he": ["החנות הייתה אמורה לקבל 4000.00. היא קיבלה 100.00."]
+      },
+      "pictures": [{"type": "terminal", "from": "BEFORE:", "until": "AFTER:", "highlight": "took:  $100.00"}],
+      "caption": {"en": "Every one of the 100 orders went through.", "he": "כל 100 ההזמנות עברו."}
+    },
+    {
+      "kind": "plain",
+      "mood": "kill",
+      "heading": {"en": "The missing line", "he": "השורה שחסרה"},
+      "lead": {"en": "One line nobody wrote.", "he": "שורה אחת שאף אחד לא כתב."},
+      "body": {
+        "en": ["It takes the price from the shop's own list, whatever the page sent.", "Engineers say: never trust the client."],
+        "he": ["היא לוקחת את המחיר מהרשימה של החנות, לא משנה מה הדף שלח.", "מהנדסים אומרים: {never trust the client}."]
+      },
+      "pictures": [{"type": "code", "file": "after.py", "func": "create_order", "mark": ["order.price = product"]}]
+    },
+    {
+      "kind": "save",
+      "heading": {"en": "The save", "he": "ההצלה"},
+      "lead": {"en": "Say this to your AI tool:", "he": "תגידו את זה לכלי ה-{AI} שלכם:"},
+      "pictures": [{"type": "diagram", "file": "price-after.svg"}]
+    },
+    {
+      "kind": "plain",
+      "mood": "save",
+      "heading": {"en": "After the fix", "he": "אחרי התיקון"},
+      "lead": {"en": "The same 100 buyers, the same 1.00.", "he": "אותם 100 קונים, אותו 1.00."},
+      "body": {"en": ["Every order costs 40.00. The shop takes 4000.00."], "he": ["כל הזמנה עולה 40.00. החנות מקבלת 4000.00."]},
+      "pictures": [
+        {"type": "terminal", "from": "AFTER:", "until": null, "highlight": "User 2 orders the headphones"},
+        {"type": "browser", "file": "shots/save.json"}
+      ]
+    }
+  ]
+}
