@@ -52,6 +52,7 @@ type a number by hand.
   settings were wherever the number is used.
 - After any change to the code, run `python main.py > out.txt` and copy any
   sample output in the README from it again.
+  Run it from bash. PowerShell's `>` writes UTF-16, which the tests reject.
 
 The "What is simplified" section says what the app leaves out or chooses in
 order to make its point.
@@ -77,6 +78,47 @@ order to make its point.
 - Code on a slide is cut from the Python files, terminal output from
   `out.txt` and browser pictures from `shots/`. Nothing on a slide is retyped.
 
+## The shape of a deck
+
+Part 01 is the reference. A new deck is put next to `01-invoices/slides-en.pdf`
+and `slides-he.pdf` before anyone else sees it, and it should look like the
+next part of the same series.
+
+Every deck tells the same story in the same order, in nine slides. A part may
+use eight or ten when its story needs it, but the order does not change.
+
+| Slide | Colour | What it does | Its picture |
+| :-- | :-- | :-- | :-- |
+| Cover | Yellow | The vibe killer in the builder's words, and the number | |
+| The vibe | Yellow | What you asked for, in your words, and the app working | A browser page of it working |
+| What you didn't say | Yellow | The one thing the request left out, and one everyday comparison | A diagram with the missing piece dashed |
+| The kill | Red | One person doing the thing that should not work | A browser page of it working anyway |
+| The receipt | Red | The run: what should have happened next to what did | The "before" block of `out.txt` |
+| The missing lines | Red | The fix as code, with the added lines marked. The engineer's name for it, once | The one function, from `after.py` |
+| The save | Green | The sentence to give your AI tool | The same diagram with the piece in place |
+| After the fix | Green | The same run again | The "after" block of `out.txt`, and the browser page now refusing |
+| Closing card | Yellow | Where the code is, and the next vibe killer | |
+
+Rules that keep the parts alike:
+
+- **One failure and one fix per part.** Anything else that is true goes in the
+  README.
+- **The builder's words on the slides.** The engineer's term appears once, on
+  the code slide. Explain a status code the first time it shows.
+- **The slide says "you asked for", never "the AI wrote".** The vibe slide
+  shows the builder's own request and no reply.
+- **Every slide is full.** The build fails a slide that leaves more empty
+  space than the emptiest slide of Part 01. Fill it with a picture or a
+  caption that adds something, not with a longer sentence.
+- **A heading is two to four words. A lead is one sentence.** List lines fit
+  on one line where they can.
+- **The two diagrams of a part are one file copied,** with only the fixed
+  piece changed.
+- **The sentence to paste asks for three things:** the check, what to answer
+  when it fails, and a test that proves it.
+- **The cover's number is named with its setup** in the post and the README:
+  how many users, what they did.
+
 ## Checklist for a new part
 
 1. `NN-topic/` with every file in the table above.
@@ -85,4 +127,5 @@ order to make its point.
 4. `python slides/build.py slides/episodes/NN-topic` exits 0.
 5. Every slide image in `slides/out/NN-topic/` has been looked at, in both
    languages.
-6. The part has a row in the root `README.md`.
+6. Both decks have been compared with the Part 01 decks, slide by slide.
+7. The part has a row in the root `README.md`.

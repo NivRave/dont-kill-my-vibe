@@ -44,7 +44,7 @@ def shot(app, user: int, invoice: int) -> dict:
 
 def save(seen: dict, shot_file: str) -> None:
     Path("shots").mkdir(exist_ok=True)
-    Path("shots", shot_file).write_text(json.dumps(seen, indent=2) + "\n", encoding="utf-8")
+    Path("shots", shot_file).write_text(json.dumps(seen, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def report(title: str, app, shot_file: str) -> None:

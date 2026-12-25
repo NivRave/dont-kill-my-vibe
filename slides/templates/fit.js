@@ -1,11 +1,12 @@
 // Runs in every slide once its fonts are in. Sizes code and terminal text so the
 // longest line fills its window, shrinks pictures that are too tall for the
 // slide, grows a browser window into spare room, and reports what could not be
-// made to fit.
+// made to fit and a slide that is left mostly empty.
 // Wrapped in a function so nothing leaks between slides.
 (function () {
   const MAX_GROW = 1.45;      // code and terminal text grows up to this much to fill its window
   const MAX_PAGE_GROW = 1.7;  // the page inside a browser window grows up to this much into spare room
+  const EMPTY_LIMIT = 360;    // px left empty above the footer; the emptiest slide of Part 01 leaves 347
   const MIN_TEXT = 21;        // px; below this, window text cannot be read on a phone
   const MIN_SCALE = 0.72;     // pictures never shrink below this to make room
   const WARN_SCALE = 0.86;
@@ -46,6 +47,8 @@
       setGrow();
       if (bottom() > floor) { grow -= 0.03; setGrow(); break; }
     }
+    const empty = floor - bottom();
+    if (empty > EMPTY_LIMIT) problems.push('the slide is left ' + Math.round(empty) + ' px empty above the footer; add a picture, a caption or a line');
     if (scale < WARN_SCALE) problems.push('the pictures had to shrink to ' + Math.round(scale * 100) + '% to fit; shorten one or split the slide');
     windows.forEach(function (w) {
       if (w.pre && w.size * scale < MIN_TEXT) problems.push('window text is ' + Math.round(w.size * scale) + ' px; shorten the longest line');

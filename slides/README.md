@@ -37,6 +37,7 @@ The build exits with status 1 and prints a line starting with `PROBLEM:` when:
 - a number in slide text is neither in the part's `out.txt` nor listed under `settings_numbers`.
 - a picture had to shrink too far to fit, or its text became too small to read.
 - text or a picture reaches the footer, or leaves the slide sideways.
+- a slide is left mostly empty: more than 360 px free above the footer. The emptiest slide of Part 01 leaves 347.
 - a font did not load.
 - the deck is not 8 to 10 slides, or the closing card lost its two links.
 

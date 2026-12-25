@@ -19,8 +19,8 @@ the repo does not have.
 The build exits with status 1 if it finds a problem: text in the wrong
 language or with English left unmarked inside Hebrew, a character the fonts
 do not have, a number that the program did not print, a picture that had to
-shrink too far, text that reaches the footer, a font that did not load, or a
-deck that is not 8 to 10 slides.
+shrink too far, text that reaches the footer, a slide left mostly empty, a font
+that did not load, or a deck that is not 8 to 10 slides.
 
 Needs: pip install -r slides/requirements.txt, then `playwright install chromium`
 (or set CHROME_PATH to an installed Chrome). The fonts are in slides/fonts/.
@@ -95,7 +95,11 @@ def vibeline(mood: str, height: int) -> str:
 # --- text -----------------------------------------------------------------------------------------
 
 def texts(ep: dict):
-    """Every text field of the episode as (where, value). The cover is slide 1."""
+    """Every text field of the deck as (where, value): the text every part shares, then
+    the episode's own. The cover is slide 1."""
+    yield "series tagline", SERIES["tagline"]
+    yield "closing heading", SERIES["closing"]["heading"]
+    yield "closing body", SERIES["closing"]["body"]
     yield "title", ep["title"]
     yield "cover hook", ep["cover"]["hook"]
     yield "next", ep["next"]
@@ -232,6 +236,7 @@ def flat_html(title: str, lang: str, count: int, links: list) -> str:
 def main(episode_dir: str) -> int:
     from playwright.sync_api import sync_playwright
 
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")     # a problem line may quote Hebrew
     ep_dir = Path(episode_dir).resolve()
     ep = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
     if ep.get("format") != 3:

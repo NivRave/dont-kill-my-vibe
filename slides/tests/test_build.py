@@ -81,3 +81,10 @@ def test_more_than_one_code_slide_is_refused():
 
 def test_slide_count_outside_8_to_10_is_a_problem():
     assert "8 to 10" in deck_problems(build_pages(EP, SRC, EP_DIR, "en"))[0]      # the fixture has 5 pages
+
+
+def test_the_text_shared_by_every_part_is_checked_too(monkeypatch):
+    series = copy.deepcopy(build.SERIES)
+    series["tagline"]["he"] = "מה נשבר עם AI"
+    monkeypatch.setattr(build, "SERIES", series)
+    assert "series tagline" in check_texts(EP, "he")[0] and "AI" in check_texts(EP, "he")[0]
